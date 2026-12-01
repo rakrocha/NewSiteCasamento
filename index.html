@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raquel & Eduardo - Nosso Casamento</title>
+    <!-- Google Fonts: Great Vibes e Cormorant Garamond -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c4a3e;
+            --secondary-color: #edf2ed;
+            --text-color: #3b423f;
+            --accent-color: #8fa38c;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            font-weight: 400;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        /* Menu de Navegação */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(237, 242, 237, 0.95);
+            box-shadow: 0 2px 10px rgba(44, 74, 62, 0.08);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Logo com emoji de casamento e o texto em Great Vibes */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-seal {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .logo-seal-emoji {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 38px;
+            font-size: 1.75rem;
+            line-height: 1;
+        }
+
+
+        .logo-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            font-family: 'Cormorant Garamond', serif;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero-gift-button {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 13px 28px;
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            background: rgba(44, 74, 62, 0.55);
+            backdrop-filter: blur(4px);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .hero-gift-button:hover {
+            background: rgba(44, 74, 62, 0.85);
+            transform: translateY(-2px);
+        }
+
+        /* Seção Principal / Capa */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(28, 48, 40, 0.5), rgba(44, 74, 62, 0.6)), url('fundo.jpeg') no-repeat center 35%/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero p.sub-intro {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        .hero p.date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+        }
+
+        /* Estilo Geral de Seções */
+        section {
+            padding: 100px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: var(--secondary-color);
+        }
+
+        section h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .section-divider {
+            width: 70px;
+            height: 1px;
+            background-color: var(--accent-color);
+            margin: 0 auto 40px auto;
+        }
+
+        /* Efeito JavaScript de Aparição Suave (Fade-In) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Padronização de Cartões e Blocos */
+        .content-box {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(44, 74, 62, 0.08);
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .content-box p {
+            font-size: 1.25rem;
+            color: #4a524e;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* O Grande Dia */
+        .card {
+            background: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(44, 74, 62, 0.08);
+            border-top: 3px solid var(--primary-color);
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .card h3 {
+            font-family: 'Great Vibes', cursive;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            font-weight: normal;
+        }
+
+        .card p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+
+        /* Estilo do Botão do Google Maps com Pino */
+        .map-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 20px 25px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .map-button:hover {
+            background-color: #1f352c;
+            transform: scale(1.02);
+        }
+
+        /* Confirmação de Presença */
+        .rsvp-form {
+            background: var(--card-bg);
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(44, 74, 62, 0.08);
+            max-width: 750px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group select {
+            padding: 14px;
+            border: 1px solid #d0dcd5;
+            border-radius: 6px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            background-color: #fafbfc;
+            color: var(--text-color);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(44, 74, 62, 0.1);
+        }
+
+        button.btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        button.btn:hover {
+            background-color: #1f352c;
+            transform: scale(1.02);
+        }
+
+        /* Lista de Presentes */
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .gift-card {
+            background: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(44, 74, 62, 0.08);
+            border-top: 3px solid var(--primary-color);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gift-card h3 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .gift-card p {
+            color: #666;
+            font-size: 1.15rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1f352c;
+            color: #d0dcd5;
+            text-align: center;
+            padding: 40px;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+        }
+
+        /* Responsividade para tablets e celulares */
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(44, 74, 62, 0.16);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.9);
+            color: var(--primary-color);
+            font-size: 1.45rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        section, #home, footer {
+            scroll-margin-top: 82px;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                padding: 10px 16px;
+                min-height: 64px;
+            }
+
+            .logo-seal {
+                width: 38px;
+                height: 38px;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                flex-shrink: 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 12px;
+                right: 12px;
+                padding: 6px;
+                background: rgba(250, 252, 250, 0.98);
+                border: 1px solid rgba(44, 74, 62, 0.10);
+                border-radius: 15px;
+                box-shadow: 0 12px 30px rgba(44, 74, 62, 0.14);
+                backdrop-filter: blur(10px);
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+
+            nav ul li {
+                border-bottom: 1px solid #e7ece8;
+            }
+
+            nav ul li:last-child {
+                border-bottom: 0;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 10px;
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            .hero {
+                min-height: 100svh;
+                height: auto;
+                padding: 90px 18px 50px;
+                background-position: center center;
+            }
+
+            .hero p.sub-intro {
+                font-size: 1.05rem;
+                letter-spacing: 2px;
+            }
+
+            .hero h1 {
+                font-size: clamp(3.4rem, 9vw, 5rem);
+                line-height: 1.05;
+                max-width: 100%;
+            }
+
+            .hero p.date {
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-gift-button {
+                width: min(100%, 300px);
+                margin-top: 24px;
+                padding: 13px 20px;
+            }
+
+            section {
+                width: 100%;
+                max-width: 900px;
+                padding: 76px 18px;
+            }
+
+            section h2 {
+                font-size: clamp(3rem, 9vw, 3.8rem);
+                line-height: 1.05;
+            }
+
+            .section-divider {
+                margin-bottom: 30px;
+            }
+
+            .content-box,
+            .card,
+            .rsvp-form {
+                width: 100%;
+                max-width: 750px;
+            }
+
+            .content-box {
+                padding: 32px 24px;
+            }
+
+            .content-box p,
+            .card p,
+            .rsvp-form,
+            .form-group input,
+            .form-group select {
+                font-size: 1.15rem;
+            }
+
+            .card {
+                padding: 34px 24px;
+            }
+
+            .map-button,
+            button.btn {
+                width: 100%;
+                min-height: 48px;
+            }
+
+            .rsvp-form {
+                padding: 32px 24px;
+                gap: 18px;
+            }
+
+            .gifts-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .gift-card {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                font-size: 1.08rem;
+                line-height: 1.6;
+                overflow-x: hidden;
+            }
+
+            header {
+                padding: 9px 12px;
+            }
+
+            .logo-container {
+                gap: 8px;
+                min-width: 0;
+            }
+
+            .logo-seal {
+                width: 35px;
+                height: 35px;
+            }
+
+            .logo-text {
+                font-size: 1.35rem;
+                white-space: nowrap;
+            }
+
+            .menu-toggle {
+                width: 42px;
+                height: 42px;
+            }
+
+            .hero {
+                padding-left: 14px;
+                padding-right: 14px;
+                background-position: 58% center;
+            }
+
+            .hero p.sub-intro {
+                font-size: .95rem;
+                letter-spacing: 1.8px;
+                margin-bottom: 8px;
+            }
+
+            .hero h1 {
+                font-size: clamp(3rem, 15vw, 4rem);
+                letter-spacing: 1px;
+            }
+
+            .hero p.date {
+                font-size: 1rem;
+                letter-spacing: 1.5px;
+            }
+
+            .hero-gift-button {
+                font-size: 1.05rem;
+                margin-top: 28px;
+            }
+
+            section {
+                padding: 62px 14px;
+            }
+
+            section h2 {
+                font-size: clamp(2.8rem, 14vw, 3.4rem);
+                margin-bottom: 12px;
+            }
+
+            .section-divider {
+                width: 55px;
+                margin-bottom: 25px;
+            }
+
+            .content-box {
+                padding: 25px 19px;
+                border-radius: 10px;
+            }
+
+            .content-box p {
+                font-size: 1.08rem;
+                line-height: 1.65;
+                text-align: left;
+            }
+
+            #detalhes > p,
+            #presentes > p {
+                font-size: 1.08rem !important;
+                line-height: 1.6;
+            }
+
+            .card {
+                padding: 28px 19px;
+                border-radius: 10px;
+            }
+
+            .card h3 {
+                font-size: 2.35rem;
+            }
+
+            .card p {
+                font-size: 1.08rem;
+                line-height: 1.55;
+                margin-bottom: 12px;
+            }
+
+            .map-button {
+                font-size: 1rem;
+                padding: 13px 15px;
+                margin-top: 10px;
+            }
+
+            .rsvp-form {
+                padding: 25px 18px;
+                gap: 16px;
+                border-radius: 10px;
+            }
+
+            .form-group {
+                gap: 6px;
+            }
+
+            .form-group label {
+                font-size: 1.05rem;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                min-height: 48px;
+                padding: 11px 12px;
+                font-size: 16px; /* evita zoom automático no iPhone */
+            }
+
+            button.btn {
+                padding: 13px 12px;
+                font-size: 1rem;
+                letter-spacing: 1px;
+                margin-top: 5px;
+            }
+
+            .gifts-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .gift-card {
+                padding: 25px 19px;
+            }
+
+            .gift-card h3 {
+                font-size: 2.15rem;
+            }
+
+            .gift-card p {
+                font-size: 1.08rem;
+                line-height: 1.5;
+            }
+
+            footer {
+                padding: 30px 16px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html, body {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                transition: none;
+            }
+        }
+    
+/* ===== Ajustes finais do menu ===== */
+header nav ul li a[href="presentes.html"]{
+  font-family:'Cormorant Garamond',serif !important;
+  font-size:.95rem !important;
+  font-weight:500 !important;
+  letter-spacing:1px !important;
+  text-transform:uppercase !important;
+  color:var(--text-color) !important;
+  text-decoration:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  min-height:0 !important;
+  width:auto !important;
+  display:inline !important;
+}
+
+header{
+  background:rgba(250,252,250,.97);
+}
+
+
+/* ===== Menu mobile: todas as opções com exatamente o mesmo estilo ===== */
+@media (max-width: 900px) {
+  header nav ul li a,
+  header nav ul li a[href="presentes.html"] {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 12px 10px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 1px !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
+    color: var(--text-color) !important;
+    text-decoration: none !important;
+  }
+}
+
+
+header nav a[href="presentes.html"] {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: .95rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 1px !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+  color: var(--text-color) !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 900px) {
+  header nav a[href="presentes.html"] {
+    width: 100% !important;
+    padding: 12px 10px !important;
+    text-align: center !important;
+    font-size: 1rem !important;
+  }
+}
+
+</style>
+<style>
+/* Lista de presentes — botão principal na página inicial */
+.home-gift-button,
+a[href="presentes.html"].gift-button,
+a[href="presentes.html"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 15px 34px;
+  margin: 22px auto;
+  border-radius: 12px;
+  font-size: 1.18rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+  .home-gift-button,
+  a[href="presentes.html"].gift-button,
+  a[href="presentes.html"] {
+    width: min(92%, 360px);
+    min-height: 62px;
+    padding: 16px 22px;
+    font-size: 1.12rem;
+    margin: 24px auto;
+  }
+}
+</style>
+
+<style></style>
+
+
+<style>
+.wedding-cover {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 20px 34px;
+  box-sizing: border-box;
+}
+.cover-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: visible;
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: none;
+}
+.cover-photo-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+  filter: saturate(0.85) contrast(1.05) brightness(1.02) sepia(0.08);
+  border-radius: 24px;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.cover-photo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 24px;
+  background:
+    linear-gradient(to right,
+      #edf2ed 0%,
+      rgba(237,242,237,.90) 3%,
+      rgba(237,242,237,.52) 8%,
+      rgba(237,242,237,0) 19%,
+      rgba(237,242,237,0) 81%,
+      rgba(237,242,237,.52) 92%,
+      rgba(237,242,237,.90) 97%,
+      #edf2ed 100%),
+    linear-gradient(to bottom,
+      rgba(237,242,237,.82) 0%,
+      rgba(237,242,237,.28) 7%,
+      rgba(237,242,237,0) 18%,
+      rgba(237,242,237,0) 62%,
+      rgba(237,242,237,.28) 75%,
+      rgba(237,242,237,.72) 88%,
+      #edf2ed 100%);
+}
+.cover-photo::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 26px;
+  background: linear-gradient(to bottom,
+    rgba(237,242,237,0) 55%,
+    rgba(237,242,237,.18) 70%,
+    rgba(237,242,237,.58) 84%,
+    rgba(237,242,237,.88) 94%,
+    #edf2ed 100%),
+    linear-gradient(to right,
+    rgba(237,242,237,.92) 0%,
+    rgba(237,242,237,0) 18%,
+    rgba(237,242,237,0) 82%,
+    rgba(237,242,237,.92) 100%);
+}
+.cover-title {
+  z-index: 3;
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 24px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 9px rgba(0,0,0,.42);
+}
+.cover-names {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  line-height: .95;
+}
+.cover-date {
+  margin-top: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+.paper-countdown {
+  position: relative;
+  width: min(92%, 760px);
+  margin: 38px auto 0;
+  padding: 18px 18px 15px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg, #fffef9 0%, #f7f1e5 100%);
+  border: 1px solid rgba(108,93,70,.18);
+  border-radius: 4px 4px 10px 10px;
+  box-shadow:
+    0 9px 18px rgba(65,57,45,.13),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+.paper-countdown::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 24px,
+    rgba(74,61,45,.11) 25px 26px
+  );
+  opacity: .7;
+}
+.paper-countdown-title {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  color: #2c4a3e;
+  font-size: 1.35rem;
+  margin: 2px 0 12px;
+}
+.calendar-pages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+.calendar-page {
+  position: relative;
+  min-height: 86px;
+  padding: 13px 8px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf8;
+  border: 1px solid rgba(91,78,59,.18);
+  border-radius: 3px 3px 7px 7px;
+  box-shadow: 0 3px 7px rgba(63,54,42,.11);
+}
+.calendar-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 7px;
+  right: 7px;
+  height: 7px;
+  border-bottom: 1px solid rgba(91,78,59,.16);
+  background: rgba(223,215,198,.38);
+}
+.calendar-page::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: rgba(44,74,62,.16);
+}
+.calendar-value {
+  margin-top: 5px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.35rem;
+  line-height: 1;
+  font-weight: 600;
+  color: #2c4a3e;
+}
+.calendar-label {
+  margin-top: 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: .9rem;
+  color: #6a6d68;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.paper-countdown-date {
+  margin-top: 12px;
+  text-align: center;
+  color: #68706a;
+  font-family: "Cormorant Garamond", serif;
+  font-size: .95rem;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 560px) {
+  .wedding-cover {
+    padding: 8px 10px 25px;
+  }
+
+  .cover-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 17px;
+  }
+
+  .cover-photo-image {
+    object-position: 50% 50%;
+  }
+  .cover-title {
+    bottom: 17px;
+  }
+  .cover-names {
+    font-size: 3.25rem;
+  }
+  .cover-date {
+    font-size: .95rem;
+    letter-spacing: .08em;
+  }
+  .paper-countdown {
+    width: 94%;
+    padding: 14px 10px 12px;
+    margin-top: 28px;
+  }
+  .paper-countdown-title {
+    font-size: 1.18rem;
+    margin-bottom: 9px;
+  }
+  .calendar-pages {
+    gap: 6px;
+  }
+  .calendar-page {
+    min-height: 72px;
+    padding: 10px 3px 7px;
+  }
+  .calendar-value {
+    font-size: 1.8rem;
+  }
+  .calendar-label {
+    font-size: .67rem;
+    letter-spacing: .04em;
+  }
+  .paper-countdown-date {
+    font-size: .8rem;
+    margin-top: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .cover-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .cover-photo-image {
+    object-position: 50% 50%;
+  }
+
+  .calendar-pages {
+    gap: 4px;
+  }
+  .calendar-value {
+    font-size: 1.58rem;
+  }
+  .calendar-label {
+    font-size: .61rem;
+  }
+}
+</style>
+
+
+<style>
+.cover-photo {
+  overflow: hidden;
+  box-shadow: none;
+}
+.paper-countdown {
+  background:
+    linear-gradient(180deg, #f5f8f4 0%, #edf2ed 100%);
+  border: 1px solid rgba(44,74,62,.16);
+  box-shadow:
+    0 8px 20px rgba(44,74,62,.10),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+.paper-countdown-title {
+  color: #2c4a3e;
+}
+.calendar-page {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7f3 100%);
+  border-color: rgba(44,74,62,.15);
+}
+.calendar-page::before {
+  background: rgba(143,163,140,.18);
+}
+.calendar-value {
+  color: #2c4a3e;
+}
+.calendar-label,
+.paper-countdown-date {
+  color: #68756c;
+}
+</style>
+
+
+<style>
+.cover-photo {
+  border-radius: 24px;
+  box-shadow: none;
+}
+@media (max-width:560px) {
+  .cover-photo {
+    border-radius: 19px;
+  }
+}
+</style>
+
+
+<style>
+/* Ajustes de leitura e espaçamento da página inicial */
+.cover-title {
+    left: 5%;
+    right: 5%;
+    bottom: 20px;
+    padding: 12px 10px 10px;
+    border-radius: 14px;
+    background: transparent;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.55);
+}
+
+.cover-names {
+    color: #fff;
+    font-size: clamp(3.4rem, 7vw, 5.8rem);
+    line-height: 1.02;
+    text-shadow: 0 3px 7px rgba(0, 0, 0, 0.95), 0 0 16px rgba(0, 0, 0, 0.65);
+}
+
+.cover-date {
+    margin-top: 10px;
+    color: #fff;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    line-height: 1.2;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 560px) {
+    /* Capa: texto mais legível sem esconder a fotografia */
+    .cover-title {
+        left: 3%;
+        right: 3%;
+        bottom: 13px;
+        padding: 10px 5px 8px;
+        border-radius: 11px;
+        background: transparent;
+    }
+
+    .cover-names {
+        font-size: clamp(2.55rem, 11vw, 3.15rem);
+        line-height: 1.05;
+        letter-spacing: 0;
+    }
+
+    .cover-date {
+        margin-top: 7px;
+        font-size: clamp(1rem, 4.2vw, 1.2rem);
+        letter-spacing: 0.07em;
+        line-height: 1.2;
+    }
+
+    /* Seções mais próximas e títulos proporcionais à tela */
+    section:not(#home) {
+        padding: 40px 14px;
+    }
+
+    section h2 {
+        font-size: clamp(2.15rem, 9vw, 2.55rem);
+        line-height: 1.08;
+        margin-bottom: 8px;
+    }
+
+    .section-divider {
+        margin-bottom: 18px;
+    }
+
+    .content-box {
+        padding: 22px 18px;
+    }
+
+    .card {
+        padding: 24px 18px;
+    }
+
+    .rsvp-form {
+        padding: 22px 18px;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .cover-names {
+        font-size: 2.4rem;
+    }
+
+    .cover-date {
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+    }
+
+    section h2 {
+        font-size: 2.05rem;
+    }
+}
+</style>
+
+
+<style id="compact-section-spacing">
+/* Espaçamento padronizado e mais compacto entre as seções */
+section:not(#home) {
+  padding-top: 34px !important;
+  padding-bottom: 34px !important;
+}
+section:not(#home) h2 {
+  margin-bottom: 8px !important;
+}
+section:not(#home) .section-divider {
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+}
+section:not(#home) > p {
+  margin-bottom: 18px !important;
+}
+@media (max-width: 900px) {
+  section:not(#home) {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+  section:not(#home) h2 {
+    margin-bottom: 7px !important;
+  }
+  section:not(#home) .section-divider {
+    margin-bottom: 16px !important;
+  }
+  section:not(#home) > p {
+    margin-bottom: 14px !important;
+  }
+}
+@media (max-width: 560px) {
+  section:not(#home) {
+    padding: 22px 14px !important;
+  }
+  section:not(#home) h2 {
+    margin-bottom: 6px !important;
+  }
+  section:not(#home) .section-divider {
+    margin-bottom: 13px !important;
+  }
+  section:not(#home) > p {
+    margin-bottom: 12px !important;
+  }
+}
+</style>
+
+
+<style>
+/* Carrossel da capa: desliza suavemente para a esquerda */
+.cover-photo { overflow: hidden; }
+.cover-slides {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  will-change: opacity;
+}
+.cover-slides .cover-photo-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+  filter: saturate(0.85) contrast(1.05) brightness(1.02) sepia(0.08);
+  border-radius: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.cover-slides .cover-photo-image.active {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-slides .cover-photo-image {
+    transition: none;
+  }
+}
+</style>
+
+
+<style id="presentes-white-card">
+    #presentes .gifts-content-box {
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+        padding: 42px 38px;
+        background: #fff;
+        border-radius: 12px;
+        border-top: 3px solid var(--primary-color);
+        box-shadow: 0 4px 20px rgba(44, 74, 62, 0.08);
+        text-align: center;
+    }
+    #presentes .gifts-content-box > p {
+        text-align: center !important;
+    }
+    #presentes .present-choice-card {
+        max-width: 100%;
+        margin: 0 auto;
+        background: transparent;
+        box-shadow: none;
+        border: 0;
+        padding: 0;
+    }
+    @media (max-width: 560px) {
+        #presentes .gifts-content-box {
+            padding: 25px 19px;
+            border-radius: 10px;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+    <!-- Menu Superior com emoji de casamento e nomes -->
+    <header>
+        <a href="#home" class="logo-container">
+            <span class="logo-seal-emoji" aria-hidden="true">💍</span>
+            <span class="logo-text">Raquel & Eduardo</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#convidados">Convidados</a></li>
+                <li><a href="#detalhes">O Grande Dia</a></li>
+                <li><a href="#confirmacao">Confirmação</a></li>
+                <li><a href="presentes.html">Presentes</a></li>
+                <li><a href="#informacoes">Informações</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Capa -->
+    <section id="home" class="wedding-cover" aria-label="Capa do casamento">
+  <div class="cover-photo">
+    <div class="cover-slides" id="coverSlides" aria-label="Fotos de Raquel e Eduardo">
+      <img src="./Photo.png" alt="Raquel e Eduardo" class="cover-photo-image">
+      <img src="./Photo2.png" alt="Raquel e Eduardo" class="cover-photo-image">
+      <img src="./Photo3.png" alt="Raquel e Eduardo" class="cover-photo-image">
+	  <img src="./Photo4.png" alt="Raquel e Eduardo" class="cover-photo-image">
+	  <img src="./Photo5.png" alt="Raquel e Eduardo" class="cover-photo-image">
+	  <img src="./Photo6.png" alt="Raquel e Eduardo" class="cover-photo-image">
+    </div>
+    <div class="cover-photo-shade"></div>
+    <div class="cover-title">
+      <div class="cover-names">Raquel &amp; Eduardo</div>
+      <div class="cover-date">30 de Janeiro de 2027</div>
+    </div>
+  </div>
+
+  <div class="paper-countdown" aria-label="Contagem regressiva para o casamento">
+    <div class="paper-countdown-title">Faltam apenas...</div>
+    <div class="calendar-pages">
+      <div class="calendar-page">
+        <span class="calendar-value" id="days">--</span>
+        <span class="calendar-label">dias</span>
+      </div>
+      <div class="calendar-page">
+        <span class="calendar-value" id="hours">--</span>
+        <span class="calendar-label">horas</span>
+      </div>
+      <div class="calendar-page">
+        <span class="calendar-value" id="minutes">--</span>
+        <span class="calendar-label">minutos</span>
+      </div>
+      <div class="calendar-page">
+        <span class="calendar-value" id="seconds">--</span>
+        <span class="calendar-label">segundos</span>
+      </div>
+    </div>
+    <div class="paper-countdown-date">30 • 01 • 2027 &nbsp;|&nbsp; 16:00</div>
+  </div>
+</section>
+
+    <!-- Seção Separada: Convidados -->
+    <section id="convidados" class="reveal">
+        <h2>Queridos Convidados</h2>
+        <div class="section-divider"></div>
+        <div class="content-box">
+            <p style="text-align: center;">
+                Vocês ocupam um lugar muito especial em nossas vidas. Cada momento que compartilhamos ao longo dos anos deixou marcas inesquecíveis em nossa jornada. Agora, ao darmos este passo tão importante, não poderíamos imaginar este dia sem a presença e o carinho de vocês para celebrar conosco esta grande alegria.
+            </p>
+        </div>
+    </section>
+
+    <!-- Cerimônia e Festa no Mesmo Local -->
+    <section id="detalhes" class="reveal">
+        <h2>O Grande Dia!</h2>
+        <div class="section-divider"></div>
+        <p style="max-width: 650px; margin: 0 auto 30px auto; color: #555; font-size: 1.25rem;">
+            A cerimônia e a recepção serão realizadas no mesmo local, para celebrarmos juntos do começo ao fim!
+        </p>
+        <div class="card">
+            <p><strong>Local:</strong> Espaço Colibri</p>
+            <p><strong>Endereço:</strong> Servidão 1, 299-627 - Parque Das Nações, Limeira - SP, 13480-970</p>
+            <p><strong>Horário:</strong> 16:00 horas</p>
+            
+            <!-- Botão com o Pino do Google Maps -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Colibri%2C+Limeira%2C+SP"" target="_blank" class="map-button">
+                📍 Ver Localização no Google Maps
+            </a>
+        </div>
+    </section>
+
+    <!-- Confirmação de Presença -->
+    <section id="confirmacao" class="reveal">
+        <h2>Confirme sua Presença</h2>
+        <div class="section-divider"></div>
+        <form class="rsvp-form" onsubmit="enviarWhatsApp(event)">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" required placeholder="Digite seu nome completo">
+            </div>
+            <div class="form-group">
+                <label for="acompanhantes">Número de Acompanhantes</label>
+                <select id="acompanhantes">
+                    <option value="0">Apenas eu</option>
+                    <option value="1">+ 1 acompanhante</option>
+                    <option value="2">+ 2 acompanhantes</option>
+                    <option value="3">+ 3 acompanhantes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="status">Você irá comparecer?</label>
+                <select id="status">
+                    <option value="sim">Sim, confirmei presença!</option>
+                    <option value="nao">Infelizmente não poderei comparecer</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Enviar Confirmação via WhatsApp</button>
+        </form>
+    </section>
+
+    <!-- Lista de Presentes -->
+    <section id="presentes" class="reveal">
+        <h2>Lista de Presentes</h2>
+        <div class="section-divider"></div>
+        <div class="content-box gifts-content-box">
+        <p style="max-width: 650px; margin: 0 auto 30px auto; color: #555; font-size: 1.25rem; text-align: center;">
+            A presença de vocês é o nosso maior presente! Mas, se quiserem nos ajudar na nossa lua de mel ou na montagem da nossa nova casa, criamos cotas especiais abaixo:
+        </p>
+		
+		<div class="present-choice-card">
+                <div class="choice-icon">💰</div>
+                <h3>Quero contribuir!</h3>
+                <p>Escolha uma das nossas cotas ou informe outro valor e faça sua contribuição via Pix.</p>
+                <a href="presentes.html" class="map-button">🎁 Ver Lista de Presentes</a>
+				
+				<div class="choice-icon">🎁</div>
+                <h3>Quero dar um presente físico</h3>
+                <p>Receberemos com o maior carinho! Fale conosco para combinar outro presente.</p>
+                
+				<a href="#" class="map-button" onclick="enviarWhatsAppMensagem(event)">💬 Converse conosco</a>
+				
+            </div>
+        </div>
+    </section>
+
+    <!-- Informações adicionais -->
+    <section id="informacoes" class="reveal">
+        <h2>Informações Adicionais</h2>
+        <div class="section-divider"></div>
+        <div class="content-box">
+            <p style="text-align: center;">
+                Preparamos cada detalhe desse dia com muito carinho e queremos aproveitar
+                cada momento ao lado de vocês! Para que tudo fique ainda mais especial,
+                pedimos gentilmente que venham vestidos com <strong>traje social</strong>,
+                adequado à ocasião.
+            </p>
+            <p style="text-align: center; margin-top: 18px;">
+                Também contamos com a pontualidade de todos: esperamos vocês no horário
+                indicado aqui no site, às <strong>16h</strong>, para que ninguém perca
+                nenhum instante da celebração.
+            </p>
+            <p style="text-align: center; margin-top: 18px;">
+                Estamos contando os dias e aguardamos com enorme alegria a presença de
+                vocês nesse momento tão especial para nós e nossas famílias!
+                Venham preparados para muitas fotos, comida boa, diversão e lembranças
+                que vamos guardar para sempre. ❤️
+            </p>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2027 Raquel & Eduardo. Feito com amor.</p>
+    </footer>
+
+    <!-- Script JavaScript para Rolagem, Animações e Envio via WhatsApp -->
+    <script>
+        // Menu compacto para celulares
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener("click", function () {
+                const open = mainNav.classList.toggle("open");
+                menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+                menuToggle.textContent = open ? "×" : "☰";
+            });
+
+            mainNav.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    mainNav.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    menuToggle.textContent = "☰";
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+
+        // Função para capturar os dados do formulário e abrir o WhatsApp
+function enviarWhatsApp(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const acompanhantesSelect = document.getElementById('acompanhantes');
+    const acompanhantes = acompanhantesSelect.options[acompanhantesSelect.selectedIndex].text;
+
+    const statusSelect = document.getElementById('status');
+    const status = statusSelect.options[statusSelect.selectedIndex].text;
+
+    // Registra a confirmação na database sem aguardar a resposta,
+    // para não atrasar nem bloquear a abertura do WhatsApp.
+    fetch("https://historico-presentes-api.rak-k-rocha.workers.dev/rsvp", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: nome,
+            companions: Number(acompanhantesSelect.value),
+            attendance: statusSelect.value
+        }),
+        keepalive: true
+    }).catch(function (erro) {
+        console.error("Não foi possível registrar a confirmação na API:", erro);
+    });
+
+    // WhatsApp de vocês
+    const numero = "5519981263623";
+
+    const texto =
+        `Olá! Nova confirmação de presença:\n\n` +
+        `*Nome:* ${nome}\n` +
+        `*Acompanhantes:* ${acompanhantes}\n` +
+        `*Status:* ${status}`;
+
+    const mensagem = encodeURIComponent(texto);
+
+    // Tenta abrir diretamente o aplicativo WhatsApp
+    const appUrl = `whatsapp://send?phone=${numero}&text=${mensagem}`;
+
+    // Se o aplicativo não abrir, usa a versão web
+    const webUrl = `https://wa.me/${numero}?text=${mensagem}`;
+
+    let abriuApp = false;
+
+    // Tenta abrir o aplicativo
+    window.location.href = appUrl;
+
+    // Fallback para WhatsApp Web
+    setTimeout(function () {
+        if (!abriuApp) {
+            window.location.href = webUrl;
+        }
+    }, 1800);
+}
+
+
+
+function enviarWhatsAppMensagem(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const acompanhantesSelect = document.getElementById('acompanhantes');
+    const acompanhantes = acompanhantesSelect.options[acompanhantesSelect.selectedIndex].text;
+
+    const statusSelect = document.getElementById('status');
+    const status = statusSelect.options[statusSelect.selectedIndex].text;
+
+    // WhatsApp de vocês
+    const numero = "5519981263623";
+
+    const texto =
+        `Olá! Quero combinar de dar um presente para o casamento de vocês!`;
+
+    const mensagem = encodeURIComponent(texto);
+
+    // Tenta abrir diretamente o aplicativo WhatsApp
+    const appUrl = `whatsapp://send?phone=${numero}&text=${mensagem}`;
+
+    // Se o aplicativo não abrir, usa a versão web
+    const webUrl = `https://wa.me/${numero}?text=${mensagem}`;
+
+    let abriuApp = false;
+
+    // Tenta abrir o aplicativo
+    window.location.href = appUrl;
+
+    // Fallback para WhatsApp Web
+    setTimeout(function () {
+        if (!abriuApp) {
+            window.location.href = webUrl;
+        }
+    }, 1800);
+}
+    </script>
+
+
+
+
+
+
+
+<script>
+(function () {
+  const target = new Date("2027-01-30T16:00:00-03:00").getTime();
+
+  function updateCountdown() {
+    const diff = Math.max(0, target - Date.now());
+    const values = {
+      days: Math.floor(diff / 86400000),
+      hours: Math.floor((diff % 86400000) / 3600000),
+      minutes: Math.floor((diff % 3600000) / 60000),
+      seconds: Math.floor((diff % 60000) / 1000)
+    };
+
+    for (const key in values) {
+      const el = document.getElementById(key);
+      if (el) el.textContent = String(values[key]).padStart(2, "0");
+    }
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
+</script>
+
+
+<script>
+(function () {
+  const track = document.getElementById('coverSlides');
+  if (!track) return;
+
+  const slides = Array.from(track.querySelectorAll('img'));
+  let current = 0;
+  let timer = null;
+
+  // Trata também imagens já concluídas (inclusive respostas 404 em cache).
+  function imageLoaded(img) {
+    if (img.complete) return Promise.resolve(img.naturalWidth > 0);
+    return new Promise((resolve) => {
+      img.addEventListener('load', () => resolve(img.naturalWidth > 0), { once: true });
+      img.addEventListener('error', () => resolve(false), { once: true });
+    });
+  }
+
+  Promise.all(slides.map(imageLoaded)).then((results) => {
+    slides.forEach((img, index) => {
+      if (!results[index]) {
+        console.warn('Não foi possível carregar a foto da capa:', img.getAttribute('src'));
+        img.remove();
+      }
+    });
+
+    const validSlides = Array.from(track.querySelectorAll('img'));
+    if (validSlides.length < 2) {
+      console.warn('Carrossel: menos de duas fotos foram carregadas. Verifique os nomes e caminhos dos arquivos.');
+      return;
+    }
+
+    // Crossfade: todas as fotos ficam sobrepostas e alternam pela opacidade.
+    validSlides.forEach((img, index) => {
+      img.classList.toggle('active', index === 0);
+      img.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
+    });
+
+    timer = window.setInterval(() => {
+      validSlides[current].classList.remove('active');
+      validSlides[current].setAttribute('aria-hidden', 'true');
+
+      current = (current + 1) % validSlides.length;
+
+      validSlides[current].classList.add('active');
+      validSlides[current].setAttribute('aria-hidden', 'false');
+    }, 3000);
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (timer) window.clearInterval(timer);
+  });
+})();
+</script>
+
+</body>
+</html>
+
+<style>
+/* Correção definitiva da capa: remove o contorno curvo criado pelas máscaras radiais */
+.cover-photo,
+.cover-slides,
+.cover-photo-image,
+.cover-photo-shade,
+.cover-photo::after {
+  border-radius: 0 !important;
+}
+
+.cover-photo {
+  overflow: visible !important;
+}
+
+.cover-slides {
+  overflow: hidden !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.cover-photo-image,
+.cover-slides .cover-photo-image {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.cover-photo-shade {
+  inset: 0 -1px -2px !important;
+  background:
+    linear-gradient(to right,
+      #edf2ed 0%,
+      rgba(237,242,237,.78) 5%,
+      rgba(237,242,237,.30) 12%,
+      transparent 22%,
+      transparent 78%,
+      rgba(237,242,237,.30) 88%,
+      rgba(237,242,237,.78) 95%,
+      #edf2ed 100%),
+    linear-gradient(to bottom,
+      rgba(237,242,237,.60) 0%,
+      rgba(237,242,237,.16) 9%,
+      transparent 20%,
+      transparent 58%,
+      rgba(237,242,237,.20) 70%,
+      rgba(237,242,237,.58) 83%,
+      rgba(237,242,237,.88) 94%,
+      #edf2ed 100%) !important;
+}
+
+.cover-photo::after {
+  inset: 0 -1px -2px !important;
+  background: linear-gradient(to bottom,
+    transparent 54%,
+    rgba(237,242,237,.12) 68%,
+    rgba(237,242,237,.42) 82%,
+    rgba(237,242,237,.78) 93%,
+    #edf2ed 100%) !important;
+}
+
+@media (max-width: 560px) {
+  .cover-photo,
+  .cover-slides,
+  .cover-photo-image,
+  .cover-photo-shade,
+  .cover-photo::after {
+    border-radius: 0 !important;
+  }
+}
+</style>
