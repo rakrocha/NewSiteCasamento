@@ -1742,29 +1742,32 @@ document.addEventListener("click", event => {
 });
 document.getElementById("rsvpForm").addEventListener("submit", async event => {
     event.preventDefault();
+
     if (!conviteSelecionado) {
         mostrarMensagemRSVP("Pesquise e selecione seu nome antes de confirmar.", "error");
         return;
     }
+
     const respostas = Array.from(listaPessoasRSVP.querySelectorAll('input[name="presenca"]'))
         .map(cb => ({ pessoaId: Number(cb.value), presenca: cb.checked ? 1 : 0 }));
+
     if (!respostas.length) {
         mostrarMensagemRSVP("Não há pessoas para confirmar neste convite.", "error");
         return;
     }
 
-    // Abre a aba no clique para que o navegador não bloqueie o WhatsApp após o fetch.
-    const abaWhatsApp = window.open("about:blank", "_blank");
     botaoRSVP.disabled = true;
     botaoRSVP.textContent = "Enviando...";
-    mostrarMensagemRSVP("Registrando as confirmações no banco...");
+    mostrarMensagemRSVP("Registrando as confirmações...");
 
     try {
+        // Mantém a gravação nas duas tabelas pelo Worker.
         const resposta = await fetch(`${RSVP_API}/convites/${conviteSelecionado.conviteId}/confirmacao`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ respostas })
         });
+
         const dados = await resposta.json().catch(() => ({}));
         if (!resposta.ok || dados.ok !== true) {
             throw new Error(dados.error || `Falha ao salvar a confirmação (HTTP ${resposta.status}).`);
@@ -1780,6 +1783,7 @@ document.getElementById("rsvpForm").addEventListener("submit", async event => {
             const presente = item ? item.presenca === 1 : pessoa.presenca === 1;
             return `${pessoa.nome}: ${presente ? "Comparecerá" : "Não comparecerá"}`;
         });
+
         const texto = [
             "Olá! Confirmação de presença para o casamento de Raquel & Eduardo:",
             "",
@@ -1787,22 +1791,24 @@ document.getElementById("rsvpForm").addEventListener("submit", async event => {
             "",
             "Data: 30 de janeiro de 2027."
         ].join("\n");
-        const whatsappUrl = `https://wa.me/5519981263623?text=${encodeURIComponent(texto)}`;
+
+        const numero = "5519981263623";
+        const mensagem = encodeURIComponent(texto);
+
+        // Mesmo comportamento da versão original: tenta abrir o aplicativo
+        // diretamente e, se não abrir, direciona para a versão web.
+        const appUrl = `whatsapp://send?phone=${numero}&text=${mensagem}`;
+        const webUrl = `https://wa.me/${numero}?text=${mensagem}`;
 
         mostrarMensagemRSVP("Confirmação gravada com sucesso! Abrindo o WhatsApp...", "success");
-        if (abaWhatsApp && !abaWhatsApp.closed) {
-            abaWhatsApp.location.href = whatsappUrl;
-        } else {
-            const link = document.createElement("a");
-            link.href = whatsappUrl;
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.textContent = "Abrir WhatsApp";
-            link.style.marginLeft = "8px";
-            mensagemRSVP.append(" ", link);
-        }
+
+        window.location.href = appUrl;
+
+        setTimeout(() => {
+            window.location.href = webUrl;
+        }, 1800);
+
     } catch (erro) {
-        if (abaWhatsApp && !abaWhatsApp.closed) abaWhatsApp.close();
         console.error("Erro ao enviar confirmação:", erro);
         mostrarMensagemRSVP(erro.message || "Ocorreu um erro ao enviar. Tente novamente.", "error");
     } finally {
