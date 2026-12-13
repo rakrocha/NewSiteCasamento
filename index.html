@@ -1547,6 +1547,20 @@ section:not(#home) > p {
 }
 </style>
 
+
+<style id="rsvp-suggestions-gap-fix">
+/* A lista fica ancorada diretamente ao campo de busca, sem faixa vazia. */
+#confirmacao .rsvp-search-wrap {
+    position: relative;
+}
+#confirmacao .rsvp-suggestions {
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    margin: 0;
+}
+</style>
+
 </head>
 <body>
 
@@ -1838,9 +1852,6 @@ function selecionarPessoaRSVP(item) {
         checkbox.checked = pessoa.presenca === 1;
         const texto = document.createElement("span");
         texto.append(document.createTextNode(pessoa.nome));
-        const tipo = document.createElement("small");
-        tipo.textContent = pessoa.tipo === "principal" ? "Convidado principal" : "Acompanhante";
-        texto.appendChild(tipo);
         label.append(checkbox, texto);
         listaPessoasRSVP.appendChild(label);
     });
