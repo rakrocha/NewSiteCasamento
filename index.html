@@ -1356,7 +1356,7 @@ section:not(#home) > p {
 .rsvp-suggestions {
     position: absolute;
     z-index: 30;
-    top: calc(100% - 28px);
+    top: calc(100% - 40px);
     left: 0;
     right: 0;
     max-height: 260px;
@@ -1515,6 +1515,38 @@ section:not(#home) > p {
 }
 </style>
 
+
+<style id="rsvp-suggestions-position-fix">
+/* A lista fica ancorada diretamente ao campo de pesquisa. */
+#confirmacao .rsvp-search-wrap {
+    position: relative;
+    width: 100%;
+}
+#confirmacao .rsvp-suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    max-height: min(55vh, 440px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border: 1px solid #d0dcd5;
+    border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(44,74,62,.18);
+}
+#confirmacao .rsvp-suggestion {
+    min-height: 66px;
+    padding: 12px 16px;
+    text-align: left;
+}
+#confirmacao .rsvp-form,
+#confirmacao .form-group {
+    overflow: visible;
+}
+</style>
+
 </head>
 <body>
 
@@ -1616,15 +1648,17 @@ section:not(#home) > p {
         <form class="rsvp-form" id="rsvpForm">
             <div class="form-group" style="position:relative;">
                 <label for="buscaConvidado">Digite seu nome para localizar seu convite</label>
-                <input
-                    type="search"
-                    id="buscaConvidado"
-                    autocomplete="off"
-                    placeholder="Comece a digitar seu nome..."
-                    aria-autocomplete="list"
-                    aria-controls="sugestoesConvidados"
-                    required>
-                <div id="sugestoesConvidados" class="rsvp-suggestions" role="listbox" hidden></div>
+                <div class="rsvp-search-wrap">
+                    <input
+                        type="search"
+                        id="buscaConvidado"
+                        autocomplete="off"
+                        placeholder="Comece a digitar seu nome..."
+                        aria-autocomplete="list"
+                        aria-controls="sugestoesConvidados"
+                        required>
+                    <div id="sugestoesConvidados" class="rsvp-suggestions" role="listbox" hidden></div>
+                </div>
                 <small class="rsvp-help">Você pode pesquisar pelo nome do convidado principal ou de qualquer acompanhante.</small>
             </div>
 
@@ -1837,9 +1871,6 @@ campoBuscaRSVP.addEventListener("input", async () => {
             opcao.className = "rsvp-suggestion";
             opcao.setAttribute("role", "option");
             opcao.append(document.createTextNode(item.nome));
-            const detalhe = document.createElement("small");
-            detalhe.textContent = item.tipo === "principal" ? "Convidado principal" : "Acompanhante";
-            opcao.appendChild(detalhe);
             opcao.addEventListener("click", () => selecionarPessoaRSVP(item));
             sugestoesRSVP.appendChild(opcao);
         });
