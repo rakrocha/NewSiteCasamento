@@ -1405,6 +1405,104 @@ section:not(#home) > p {
 [hidden] { display: none !important; }
 </style>
 
+
+<style id="rsvp-font-size-improved">
+/* Melhora a legibilidade da área de confirmação sem alterar as demais seções. */
+#confirmacao .rsvp-form {
+    font-size: 1.15rem;
+}
+#confirmacao .form-group label {
+    font-size: 1.2rem;
+    line-height: 1.45;
+}
+#confirmacao #buscaConvidado {
+    font-size: 1.2rem;
+    min-height: 58px;
+    padding: 14px 16px;
+}
+#confirmacao .rsvp-help {
+    font-size: 1.08rem;
+    line-height: 1.55;
+}
+#confirmacao .rsvp-suggestion {
+    font-size: 1.12rem;
+    line-height: 1.4;
+    padding: 14px 16px;
+}
+#confirmacao .rsvp-suggestion small {
+    font-size: .95rem;
+}
+#confirmacao .rsvp-people h3 {
+    font-size: 1.65rem;
+    line-height: 1.35;
+}
+#confirmacao .rsvp-person-option {
+    padding: 15px 16px;
+}
+#confirmacao .rsvp-person-option span {
+    font-size: 1.15rem;
+    line-height: 1.45;
+}
+#confirmacao .rsvp-person-option small {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+#confirmacao #btnEnviarConfirmacao {
+    font-size: 1.12rem;
+    min-height: 54px;
+}
+#confirmacao .rsvp-message {
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+@media (max-width: 560px) {
+    #confirmacao .form-group label { font-size: 1.25rem; }
+    #confirmacao #buscaConvidado { font-size: 1.22rem; min-height: 60px; }
+    #confirmacao .rsvp-help { font-size: 1.12rem; }
+    #confirmacao .rsvp-suggestion { font-size: 1.16rem; }
+    #confirmacao .rsvp-person-option span { font-size: 1.2rem; }
+    #confirmacao .rsvp-person-option small { font-size: 1.03rem; }
+    #confirmacao #btnEnviarConfirmacao { font-size: 1.15rem; }
+    #confirmacao .rsvp-message { font-size: 1.08rem; }
+}
+</style>
+
+
+<style id="detalhes-local-tipografia">
+/* Caixa de localização: fonte mais limpa para endereço e números. */
+#detalhes .card p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    letter-spacing: 0;
+    color: #4b514d;
+}
+#detalhes .card p strong {
+    font-weight: 700;
+}
+#detalhes .card p:last-of-type {
+    margin-top: 20px;
+    padding: 14px 12px;
+    border-radius: 10px;
+    background: #edf3ef;
+    color: #23483d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+@media (max-width: 560px) {
+    #detalhes .card p {
+        font-size: 1.12rem;
+        line-height: 1.65;
+    }
+    #detalhes .card p:last-of-type {
+        font-size: 1.42rem;
+        padding: 16px 12px;
+    }
+}
+</style>
+
 </head>
 <body>
 
@@ -1561,12 +1659,12 @@ section:not(#home) > p {
             <p style="text-align: center;">
                 Preparamos cada detalhe desse dia com muito carinho e queremos aproveitar
                 cada momento ao lado de vocês! Para que tudo fique ainda mais especial,
-                pedimos gentilmente que venham vestidos com <strong>traje social</strong>,
+                pedimos gentilmente que venham vestidos com <strong>TRAJE SOCIAL</strong>,
                 adequado à ocasião.
             </p>
             <p style="text-align: center; margin-top: 18px;">
                 Também contamos com a pontualidade de todos: esperamos vocês no horário
-                indicado aqui no site, às <strong>16h</strong>, para que ninguém perca
+                indicado aqui no site, às <strong>16:00 h</strong>, para que ninguém perca
                 nenhum instante da celebração.
             </p>
             <p style="text-align: center; margin-top: 18px;">
