@@ -1970,40 +1970,15 @@ document.getElementById("rsvpForm").addEventListener("submit", async event => {
 });
 
 function enviarWhatsAppMensagem(event) {
-    event.preventDefault();
+    if (event) event.preventDefault();
 
-    const nome = document.getElementById('nome').value.trim();
-    const acompanhantesSelect = document.getElementById('acompanhantes');
-    const acompanhantes = acompanhantesSelect.options[acompanhantesSelect.selectedIndex].text;
-
-    const statusSelect = document.getElementById('status');
-    const status = statusSelect.options[statusSelect.selectedIndex].text;
-
-    // WhatsApp de vocês
     const numero = "5519981263623";
-
-    const texto =
-        `Olá! Quero combinar de dar um presente para o casamento de vocês!`;
-
+    const texto = "Olá! Quero combinar de dar um presente para o casamento de vocês!";
     const mensagem = encodeURIComponent(texto);
-
-    // Tenta abrir diretamente o aplicativo WhatsApp
-    const appUrl = `whatsapp://send?phone=${numero}&text=${mensagem}`;
-
-    // Se o aplicativo não abrir, usa a versão web
     const webUrl = `https://wa.me/${numero}?text=${mensagem}`;
 
-    let abriuApp = false;
-
-    // Tenta abrir o aplicativo
-    window.location.href = appUrl;
-
-    // Fallback para WhatsApp Web
-    setTimeout(function () {
-        if (!abriuApp) {
-            window.location.href = webUrl;
-        }
-    }, 1800);
+    // Abre o WhatsApp Web/app em uma nova aba sem depender do protocolo whatsapp://.
+    window.open(webUrl, "_blank", "noopener,noreferrer");
 }
     </script>
 
